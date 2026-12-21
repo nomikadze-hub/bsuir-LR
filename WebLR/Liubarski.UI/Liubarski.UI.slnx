@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Liubarski.Domain/Liubarski.Domain.csproj" Id="e33b765a-c70e-45fd-bad0-51329e11c726" />
   <Project Path="Liubarski.UI/Liubarski.UI.csproj" />
 </Solution>
