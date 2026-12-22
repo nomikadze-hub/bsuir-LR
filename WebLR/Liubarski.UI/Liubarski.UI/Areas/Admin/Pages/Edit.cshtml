@@ -1,0 +1,55 @@
+﻿@page
+@model Liubarski.UI.Areas.Admin.Pages.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Employee</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Employee.Id" />
+
+            <div class="form-group mb-2">
+                <label asp-for="Employee.Name" class="control-label"></label>
+                <input asp-for="Employee.Name" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Employee.Description" class="control-label"></label>
+                <input asp-for="Employee.Description" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Employee.Salary" class="control-label"></label>
+                <input asp-for="Employee.Salary" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Employee.DutyId" class="control-label">Category</label>
+                <select asp-for="Employee.DutyId" class="form-control" asp-items="Model.Duties"></select>
+            </div>
+
+            <div class="form-group mb-2">
+                <label class="control-label">Текущее изображение</label>
+                <div>
+                    <img src="@Model.Employee.Image" width="150" />
+                </div>
+            </div>
+
+            <div class="form-group mb-2">
+                <label class="control-label">Новое изображение (необязательно)</label>
+                <input type="file" name="formFile" class="form-control" accept="image/*" />
+            </div>
+
+            <div class="form-group mb-3">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
