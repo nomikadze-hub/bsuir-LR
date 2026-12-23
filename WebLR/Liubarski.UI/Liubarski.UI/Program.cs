@@ -2,6 +2,7 @@ using Liubarski.UI.Data;
 using Liubarski.UI.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Liubarski.UI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,8 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
+builder.Services.AddSingleton<IDutyService, MemoryDutyService>();           // Для имитации работы с бд (вместо реальной реализации)
+builder.Services.AddSingleton<IEmployeeService, MemoryEmployeeService>();   // Singleton — чтобы CRUD работал.
 
 builder.Services.AddSingleton<IDutyService, MemoryDutyService>();
 builder.Services.AddSingleton<IEmployeeService, MemoryEmployeeService>();
