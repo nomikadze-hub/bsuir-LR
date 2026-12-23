@@ -3,7 +3,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Liubarski.UI.Data
 {
-    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext(options)
+    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+    : IdentityDbContext<ApplicationUser>(options)
     {
     }
 }
