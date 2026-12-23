@@ -3,9 +3,11 @@ using Liubarski.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Liubarski.UI.Areas.Admin.Pages
 {
+    [Authorize(Policy = "admin")]
     public class CreateModel : PageModel
     {
         private readonly IEmployeeService _employeeService;

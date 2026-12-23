@@ -1,9 +1,11 @@
 using Liubarski.Domain.Entities;
 using Liubarski.UI.Services;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Liubarski.UI.Areas.Admin.Pages
 {
+    [Authorize(Policy = "admin")]
     public class IndexModel : PageModel
     {
         private readonly IEmployeeService _employeeService;

@@ -2,6 +2,8 @@ using Liubarski.UI.Data;
 using Liubarski.UI.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Identity.UI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,13 +12,25 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true)
-    .AddEntityFrameworkStores<ApplicationDbContext>();
+builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
+{
+    options.SignIn.RequireConfirmedAccount = true;
+    options.Password.RequireDigit = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireUppercase = false;
+})
+.AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddAuthorization(opt =>
+{
+    opt.AddPolicy("admin", p =>
+        p.RequireClaim(ClaimTypes.Role, "admin"));
+});
 builder.Services.AddSingleton<IDutyService, MemoryDutyService>();
 builder.Services.AddSingleton<IEmployeeService, MemoryEmployeeService>();
-
+builder.Services.AddSingleton<IEmailSender, NoOpEmailSender>();
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -41,5 +55,7 @@ app.MapControllerRoute(
 
 app.MapRazorPages()
    .WithStaticAssets();
+
+await DbInit.SeedData(app);
 
 app.Run();

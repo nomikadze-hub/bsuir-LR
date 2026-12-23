@@ -2,9 +2,11 @@ using Liubarski.Domain.Entities;
 using Liubarski.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Liubarski.UI.Areas.Admin.Pages
 {
+    [Authorize(Policy = "admin")]
     public class DeleteModel : PageModel
     {
         private readonly IEmployeeService _employeeService;
