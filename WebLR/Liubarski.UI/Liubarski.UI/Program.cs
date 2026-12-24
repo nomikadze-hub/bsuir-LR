@@ -28,8 +28,10 @@ builder.Services.AddAuthorization(opt =>
     opt.AddPolicy("admin", p =>
         p.RequireClaim(ClaimTypes.Role, "admin"));
 });
-builder.Services.AddSingleton<IDutyService, MemoryDutyService>();
-builder.Services.AddSingleton<IEmployeeService, MemoryEmployeeService>();
+builder.Services.AddHttpClient<IDutyService, ApiDutyService>(opt =>
+    opt.BaseAddress = new Uri("https://localhost:7002/api/duties/"));
+builder.Services.AddHttpClient<IEmployeeService, ApiEmployeeService>(opt =>
+    opt.BaseAddress = new Uri("https://localhost:7002/api/employees/"));
 builder.Services.AddSingleton<IEmailSender, NoOpEmailSender>();
 var app = builder.Build();
 
