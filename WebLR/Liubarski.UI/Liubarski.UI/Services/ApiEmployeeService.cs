@@ -38,8 +38,24 @@ namespace Liubarski.UI.Services
 
         public async Task UpdateEmployeeAsync(int id, Employee employee, IFormFile? formFile)
         {
-            var response = await httpClient.PutAsJsonAsync(id.ToString(), employee);
-            // загрузка файла — в блоке 5
+            await httpClient.PutAsJsonAsync(id.ToString(), employee);
+
+            if (formFile != null)
+            {
+                var baseUri = httpClient.BaseAddress!.AbsoluteUri.TrimEnd('/');
+                var request = new HttpRequestMessage
+                {
+                    Method = HttpMethod.Post,
+                    RequestUri = new Uri($"{baseUri}/{id}")
+                };
+
+                var content = new MultipartFormDataContent();
+                var streamContent = new StreamContent(formFile.OpenReadStream());
+                content.Add(streamContent, "image", formFile.FileName);
+                request.Content = content;
+
+                await httpClient.SendAsync(request);
+            }
         }
 
         public async Task DeleteEmployeeAsync(int id)
@@ -49,13 +65,37 @@ namespace Liubarski.UI.Services
 
         public async Task<ResponseData<Employee>> CreateEmployeeAsync(Employee employee, IFormFile? formFile)
         {
+            // 1. Отправляем объект
             var response = await httpClient.PostAsJsonAsync(httpClient.BaseAddress, employee);
             if (!response.IsSuccessStatusCode)
                 return ResponseData<Employee>.Error($"Не удалось создать объект: {response.StatusCode}");
 
+            // 2. Читаем созданный объект (API возвращает ResponseData<Employee>)
             var created = await response.Content.ReadFromJsonAsync<ResponseData<Employee>>();
-            // загрузка файла — в блоке 5
-            return created ?? ResponseData<Employee>.Error("Ошибка чтения API");
+            if (created == null || created.Data == null)
+                return ResponseData<Employee>.Error("Ошибка чтения ответа API");
+
+            // 3. Если есть файл — отправляем его отдельным multipart-запросом к /api/employees/{id}
+            if (formFile != null)
+            {
+                var baseUri = httpClient.BaseAddress!.AbsoluteUri.TrimEnd('/');
+                var request = new HttpRequestMessage
+                {
+                    Method = HttpMethod.Post,
+                    RequestUri = new Uri($"{baseUri}/{created.Data.Id}")
+                };
+
+                var content = new MultipartFormDataContent();
+                var streamContent = new StreamContent(formFile.OpenReadStream());
+                content.Add(streamContent, "image", formFile.FileName);
+                request.Content = content;
+
+                var imageResponse = await httpClient.SendAsync(request);
+                if (!imageResponse.IsSuccessStatusCode)
+                    return ResponseData<Employee>.Error($"Не удалось сохранить изображение: {imageResponse.StatusCode}");
+            }
+
+            return created;
         }
     }
 }
