@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Liubarski.API/Liubarski.API.csproj" Id="55ef899b-77a3-41a4-90f6-0cefe20b9a60" />
+  <Project Path="Liubarski.Blazor/Liubarski.Blazor.csproj" Id="528fe2eb-dc98-47fe-b158-a7660f362ee2" />
   <Project Path="Liubarski.Domain/Liubarski.Domain.csproj" Id="e33b765a-c70e-45fd-bad0-51329e11c726" />
   <Project Path="Liubarski.UI/Liubarski.UI.csproj" />
 </Solution>

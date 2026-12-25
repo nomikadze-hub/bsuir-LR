@@ -1,0 +1,20 @@
+﻿@if (Employee != null)
+{
+    <div class="card mt-5" style="width: 18rem;">
+        <img src="@Employee.Image" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h5 class="card-title">@Employee.Name</h5>
+            <p class="card-text">@Employee.Description</p>
+            <h4><span class="badge bg-info">@Employee.Salary ₽</span></h4>
+            @if (Employee.Duty != null)
+            {
+                <p class="card-text"><small>@Employee.Duty.Name</small></p>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public Employee? Employee { get; set; }
+}

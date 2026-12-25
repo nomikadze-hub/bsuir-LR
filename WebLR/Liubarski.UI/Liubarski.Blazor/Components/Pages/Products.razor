@@ -1,0 +1,25 @@
+﻿@page "/products"
+@rendermode InteractiveServer
+@inject IProductService<Employee> ProductService
+
+<CascadingValue Value="ProductService">
+    <EmployeesList EmployeeSelected="ShowDetails" />
+    <Pager />
+</CascadingValue>
+
+<EmployeesDetails Employee="SelectedEmployee" />
+
+@code {
+    [Parameter]
+    public Employee? SelectedEmployee { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ProductService.GetProducts();
+    }
+
+    void ShowDetails(int id)
+    {
+        SelectedEmployee = ProductService.Products.First(e => e.Id == id);
+    }
+}

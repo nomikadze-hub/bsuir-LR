@@ -1,0 +1,56 @@
+﻿@implements IDisposable
+
+<h3>Сотрудники</h3>
+
+@if (ProductService.Products != null && ProductService.Products.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in ProductService.Products)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>
+                        <button class="btn btn-outline-dark"
+                                @onclick="@(() => OnEmployeeSelected(item.Id))">
+                            Подробно
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Загрузка...</p>
+}
+
+@code {
+    [CascadingParameter]
+    public IProductService<Employee> ProductService { get; set; } = default!;
+
+    [Parameter]
+    public EventCallback<int> EmployeeSelected { get; set; }
+
+    protected override void OnInitialized()
+    {
+        ProductService.ListChanged += StateHasChanged;
+    }
+
+    public async void OnEmployeeSelected(int id)
+    {
+        await EmployeeSelected.InvokeAsync(id);
+    }
+
+    public void Dispose()
+    {
+        ProductService.ListChanged -= StateHasChanged;
+    }
+}
